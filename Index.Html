@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Living Monument of Gratitude</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #87CEEB;
+    overflow-x: hidden;
+  }
+
+  /* Moving clouds animation */
+  .clouds {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/9yN8f6H.png') repeat-x;
+    animation: cloudMove 60s linear infinite;
+    top: 0;
+    left: 0;
+    opacity: 0.7;
+  }
+
+  @keyframes cloudMove {
+    from { background-position-x: 0; }
+    to { background-position-x: -2000px; }
+  }
+
+  .container {
+    text-align: center;
+    padding-top: 50px;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    color: white;
+    font-size: 2em;
+    text-shadow: 2px 2px 4px #000;
+    margin-bottom: 20px;
+  }
+
+  .statue {
+    width: 200px;
+    margin-bottom: 20px;
+  }
+
+  /* Brick wall container */
+  .brick-wall {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    max-width: 500px;
+    margin: 0 auto;
+    background: #b5651d;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .brick {
+    width: 100px;
+    height: 50px;
+    background: #a52a2a;
+    border: 2px solid #7b1b1b;
+    border-radius: 4px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+
+  /* Input form */
+  .input-container {
+    margin-top: 20px;
+  }
+
+  input {
+    padding: 10px;
+    font-size: 1em;
+    border: 2px solid #555;
+    border-radius: 5px;
+  }
+
+  button {
+    padding: 10px 15px;
+    font-size: 1em;
+    background: #d2691e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 5px;
+  }
+
+  button:hover {
+    background: #a0522d;
+  }
+</style>
+</head>
+<body>
+<div class="clouds"></div>
+
+<div class="container">
+  <h1>Living Monument of Don Bosco's Gratitude to Mary</h1>
+  <img src="Mary-help-of- christians.png" alt="Mary Help of Christians" class="statue">
+
+  <div class="brick-wall" id="brickWall"></div>
+
+  <div class="input-container">
+    <input type="text" id="nameInput" placeholder="Type your name...">
+    <button onclick="addBrick()">Add Brick</button>
+  </div>
+</div>
+
+<script>
+  // Load saved bricks from localStorage
+  window.onload = function() {
+    const savedBricks = JSON.parse(localStorage.getItem('bricks')) || [];
+    savedBricks.forEach(name => createBrick(name));
+  };
+
+  function createBrick(name) {
+    const brickWall = document.getElementById('brickWall');
+    const brick = document.createElement('div');
+    brick.className = 'brick';
+    brick.textContent = name;
+    brickWall.appendChild(brick);
+  }
+
+  function addBrick() {
+    const nameInput = document.getElementById('nameInput');
+    const name = nameInput.value.trim();
+    if (name !== "") {
+      createBrick(name);
+      saveBrick(name);
+      nameInput.value = "";
+    }
+  }
+
+  function saveBrick(name) {
+    const savedBricks = JSON.parse(localStorage.getItem('bricks')) || [];
+    savedBricks.push(name);
+    localStorage.setItem('bricks', JSON.stringify(savedBricks));
+  }
+</script>
+</body>
+</html>
